@@ -1,6 +1,6 @@
 # CYD Ham Dashboard
 
-A HamClock-inspired ham radio dashboard for the ESP32 Cheap Yellow Display, supporting both the 2.8" ESP32-2432S028R and the 4.0" 320x480 ST7796S variant from a single source tree.
+A HamClock-inspired ham radio dashboard for the ESP32 Cheap Yellow Display, supporting both the 2.8" ESP32-2432S028R and the 4.0" 320x480 ST7796S variant from a single source tree. The 3.5" ESP32-035 (resistive touch) also works with the 4.0" firmware.
 
 **[Flash it in your browser with the Web Flasher](https://henryscat.github.io/)**
 
@@ -43,6 +43,13 @@ Three tested targets, all ESP32-WROOM based with an XPT2046 resistive touch cont
 | ESP32-2432S028R 2.8" | ILI9341 320x240 | `esp32-2432s028r` | `include/User_Setup.h` |
 | ESP32-2432S028R 2.8" | ST7789 320x240 | `esp32-2432s028r-st7789` | `include/User_Setup_ST7789.h` |
 | CYD 4.0" | ST7796S 480x320 | `esp32-4in-st7796` | `include/User_Setup_ST7796.h` |
+
+The resistive-touch 3.5" CYD (marked `ESP32-035` on the back) has also been
+[reported to work](https://github.com/HenrysCat/esp32-cyd-ham-dashboard/issues/5)
+with the 4.0" firmware, unmodified: use the 4.0" binary or the
+`esp32-4in-st7796` environment. A capacitive-touch version of the 3.5" board
+also exists; it is untested, and its touch is not expected to work because the
+firmware only supports the XPT2046 resistive controller.
 
 TFT_eSPI binds its panel driver at compile time, so the board is chosen by the
 environment you build, not at runtime. Each environment force-includes its own
@@ -160,7 +167,7 @@ environment in turn and leaves the last one on the board:
 ```sh
 pio run -e esp32-2432s028r      -t upload   # 2.8" ILI9341
 pio run -e esp32-2432s028r-st7789 -t upload # 2.8" ST7789
-pio run -e esp32-4in-st7796     -t upload   # 4.0" ST7796S
+pio run -e esp32-4in-st7796     -t upload   # 4.0" ST7796S (also 3.5" ESP32-035)
 ```
 
 Open Serial Monitor:
